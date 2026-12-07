@@ -43,18 +43,3 @@ GENIW/
 ### Licensing and checkpoint caution
 
 Upstream source-code licences do not automatically cover downloaded weights or datasets. In particular, DeepfakeBench is distributed under a non-commercial licence (CC BY-NC 4.0). Review and record the licence for each repository, checkpoint, dependency, and dataset before use. Do not copy model weights into this repository.
-
-## Development status
-
-- [x] Initial repository structure and architecture documentation
-- [x] Shared detector-result contract
-- [x] Example configuration and environment file
-- [x] Detector adapter scaffolds
-- [ ] Django application and database migrations
-- [ ] Install and validate selected upstream detector environments
-- [ ] Add actual inference adapters and model checkpoints
-- [ ] Evidence intake, original-file preservation, SHA-256 and provenance
-- [ ] Six-dimensional incident assessment and human review
-- [ ] Comparative evaluation on documented, held-out cases
-
-See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) before treating any component as operational.
