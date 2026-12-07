@@ -1,0 +1,38 @@
+schema_version: "1.0"
+
+# All services are disabled until their upstream code, checkpoints, licences,
+# dependencies, and test conditions have been verified locally.
+services:
+  image:
+    enabled: false
+    endpoint: http://127.0.0.1:8101
+    candidates:
+      - name: SynthScope
+        repository: https://github.com/SMSD75/SynthScope
+        role: research image / video detector collection
+      - name: DeepfakeBench
+        repository: https://github.com/SCLBD/DeepfakeBench
+        role: selected image manipulation / synthetic-image models
+        license_note: CC BY-NC 4.0; assess non-commercial restrictions
+
+  video:
+    enabled: false
+    endpoint: http://127.0.0.1:8102
+    candidates:
+      - name: DeepfakeBench
+        repository: https://github.com/SCLBD/DeepfakeBench
+        role: selected frame / video detector
+
+  audio:
+    enabled: false
+    endpoint: http://127.0.0.1:8103
+    candidates:
+      - name: AASIST
+        repository: https://github.com/clovaai/aasist
+        role: speech anti-spoofing
+        scope_note: Not a general detector for every audio modality.
+
+  cross_modal:
+    enabled: false
+    endpoint: http://127.0.0.1:8104
+    role: audiovisual consistency observations, not a standalone authenticity verdict
