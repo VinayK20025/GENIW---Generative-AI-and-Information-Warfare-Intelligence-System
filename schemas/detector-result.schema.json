@@ -5,26 +5,13 @@
   "description": "Versioned, evidence-linked output from one modality-specific detector. Scores are not presumed to be probabilities.",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "schema_version",
-    "analysis_id",
-    "evidence_id",
-    "modality",
-    "detector",
-    "status",
-    "limitations",
-    "created_at"
-  ],
+  "required": ["schema_version", "analysis_id", "evidence_id", "modality", "detector", "status", "limitations", "created_at"],
   "properties": {
     "schema_version": {"const": "1.0"},
     "analysis_id": {"type": "string", "minLength": 1},
     "incident_id": {"type": ["string", "null"]},
     "evidence_id": {"type": "string", "minLength": 1},
-    "derivative_evidence_ids": {
-      "type": "array",
-      "items": {"type": "string"},
-      "uniqueItems": true
-    },
+    "derivative_evidence_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true, "default": []},
     "modality": {"enum": ["image", "video", "audio", "cross_modal"]},
     "detector": {
       "type": "object",
@@ -39,9 +26,7 @@
         "license": {"type": ["string", "null"]}
       }
     },
-    "status": {
-      "enum": ["completed", "inconclusive", "unsupported", "failed"]
-    },
+    "status": {"enum": ["completed", "inconclusive", "unsupported", "failed"]},
     "classification": {
       "type": ["object", "null"],
       "additionalProperties": false,
@@ -62,28 +47,17 @@
         "range_max": {"type": ["number", "null"]},
         "positive_class": {"type": "string"},
         "threshold": {"type": ["number", "null"]},
-        "calibration_status": {
-          "enum": ["calibrated_on_documented_data", "not_calibrated", "unknown"]
-        },
+        "calibration_status": {"enum": ["calibrated_on_documented_data", "not_calibrated", "unknown"]},
         "is_probability": {"type": "boolean"}
       }
     },
-    "input_conditions": {
-      "type": "object",
-      "additionalProperties": true
-    },
-    "preprocessing": {
-      "type": "array",
-      "items": {"type": "string"}
-    },
-    "limitations": {
-      "type": "array",
-      "items": {"type": "string"}
-    },
+    "input_conditions": {"type": "object", "additionalProperties": true, "default": {}},
+    "preprocessing": {"type": "array", "items": {"type": "string"}, "default": []},
+    "limitations": {"type": "array", "items": {"type": "string"}},
     "error": {"type": ["string", "null"]},
     "created_at": {"type": "string", "format": "date-time"},
     "human_review": {
-      "type": "object",
+      "type": ["object", "null"],
       "additionalProperties": false,
       "properties": {
         "status": {"enum": ["pending", "reviewed", "disputed", "not_required"]},
